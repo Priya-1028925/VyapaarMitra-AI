@@ -1,0 +1,292 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user preferences and default workspace reference.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "uiLanguage": { "type": "string", "enum": ["en", "hi", "te"] },
+        "aiLanguage": { "type": "string", "enum": ["en", "hi", "te"] },
+        "defaultBusinessId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "uiLanguage", "aiLanguage", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Tenant workspace configuration, plan, entitlements, and usage counters.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["beauty", "boutique", "retail", "education", "service", "other"] },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "gstNumber": { "type": "string", "maxLength": 20 },
+        "uiLanguage": { "type": "string", "enum": ["en", "hi", "te"] },
+        "aiLanguage": { "type": "string", "enum": ["en", "hi", "te"] },
+        "enabledModules": { "type": "array", "description": "Up to 8 enabled module identifiers." },
+        "planId": { "type": "string", "enum": ["free", "starter", "growth", "pro"] },
+        "subscriptionStatus": { "type": "string", "enum": ["trialing", "active", "cancelled", "past_due"] },
+        "trialEndsAt": { "type": "string", "maxLength": 40 },
+        "usageAiCount": { "type": "number" },
+        "usageCustomerCount": { "type": "number" },
+        "sampleDataLoaded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "city", "uiLanguage", "aiLanguage", "enabledModules", "planId", "subscriptionStatus", "usageAiCount", "usageCustomerCount", "sampleDataLoaded", "createdAt", "updatedAt"]
+    },
+    "BusinessMember": {
+      "title": "BusinessMember",
+      "description": "Role-based membership inside a business workspace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager", "staff"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Business-scoped customer CRM record with consent preferences.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 200 },
+        "segment": { "type": "string", "enum": ["new", "regular", "inactive", "enquiry"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "te"] },
+        "consentWhatsapp": { "type": "boolean" },
+        "consentMarketing": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "lastInteraction": { "type": "string", "maxLength": 500 },
+        "totalVisits": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "name", "phone", "segment", "preferredLanguage", "consentWhatsapp", "consentMarketing", "totalVisits", "totalSpent", "isDemo", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled service, class, or consultation booking.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "serviceName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "staffName": { "type": "string", "maxLength": 100 },
+        "scheduledDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "scheduledTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "durationMinutes": { "type": "number" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "customerName", "serviceName", "scheduledDate", "scheduledTime", "durationMinutes", "amount", "status", "isDemo", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with INR total and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "itemCount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "cash", "card", "razorpay_test"] },
+        "status": { "type": "string", "enum": ["pending", "paid", "fulfilled", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "customerName", "itemsSummary", "itemCount", "totalAmount", "paymentMethod", "status", "isDemo", "createdBy", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Product or stock SKU tracked with reorder threshold.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "quantity": { "type": "number" },
+        "reorderLevel": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 20 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "sku", "name", "category", "quantity", "reorderLevel", "unitPrice", "unit", "isDemo", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Followup": {
+      "title": "Followup",
+      "description": "Human-reviewed customer follow-up task and WhatsApp draft message.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "draftMessage": { "type": "string", "maxLength": 2000 },
+        "language": { "type": "string", "enum": ["en", "hi", "te"] },
+        "channel": { "type": "string", "enum": ["whatsapp", "sms", "call"] },
+        "dueDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["pending", "approved", "completed", "skipped"] },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "customerName", "reason", "draftMessage", "language", "channel", "dueDate", "status", "isDemo", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "AI-generated promotional campaign or social media draft.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "campaignType": { "type": "string", "enum": ["whatsapp", "instagram", "offer", "festival"] },
+        "language": { "type": "string", "enum": ["en", "hi", "te"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "audience": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "approved"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "title", "campaignType", "language", "content", "audience", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "BillingRecord": {
+      "title": "BillingRecord",
+      "description": "Subscription invoice and Razorpay test/live mode event history.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "enum": ["free", "starter", "growth", "pro"] },
+        "amountInr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "status": { "type": "string", "enum": ["test_pending", "test_paid", "cancelled", "refunded"] },
+        "mode": { "type": "string", "enum": ["test", "live"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 200 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "planId", "amountInr", "currency", "status", "mode", "description", "createdBy", "createdAt"]
+    },
+    "DemoRequest": {
+      "title": "DemoRequest",
+      "description": "Public product demo booking, contact inquiry, or support ticket.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 80 },
+        "industry": { "type": "string", "enum": ["beauty", "boutique", "retail", "education", "service", "other"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "te"] },
+        "message": { "type": "string", "maxLength": 1000 },
+        "requestType": { "type": "string", "enum": ["demo", "contact", "support"] },
+        "status": { "type": "string", "enum": ["new", "contacted", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "industry", "preferredLanguage", "requestType", "status", "createdAt"]
+    },
+    "PlanConfig": {
+      "title": "PlanConfig",
+      "description": "Configurable SaaS pricing plan metadata managed by platform owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["free", "starter", "growth", "pro"] },
+        "name": { "type": "string", "maxLength": 60 },
+        "priceMonthlyInr": { "type": "number" },
+        "priceYearlyInr": { "type": "number" },
+        "maxCustomers": { "type": "number" },
+        "maxAiRequests": { "type": "number" },
+        "maxMembers": { "type": "number" },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "priceMonthlyInr", "priceYearlyInr", "maxCustomers", "maxAiRequests", "maxMembers", "tagline", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and language preferences keyed by Firebase Auth UID."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Tenant business workspaces isolated per owner and members."
+    },
+    "/businesses/{businessId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/BusinessMember" },
+      "description": "Role-based access membership documents."
+    },
+    "/businesses/{businessId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer CRM records with DPDP consent preferences."
+    },
+    "/businesses/{businessId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Appointment schedule and status tracking."
+    },
+    "/businesses/{businessId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and INR totals."
+    },
+    "/businesses/{businessId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Product inventory and reorder alerts."
+    },
+    "/businesses/{businessId}/followups/{followupId}": {
+      "schema": { "$ref": "#/entities/Followup" },
+      "description": "Smart customer follow-up drafts and status."
+    },
+    "/businesses/{businessId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "AI marketing campaigns and social captions."
+    },
+    "/businesses/{businessId}/billing/{recordId}": {
+      "schema": { "$ref": "#/entities/BillingRecord" },
+      "description": "Subscription invoices and Razorpay test/live records."
+    },
+    "/demoRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DemoRequest" },
+      "description": "Public demo booking, contact, and support requests."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/PlanConfig" },
+      "description": "Configurable platform subscription plan definitions."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VyapaarMitra AI",
+  "description": "Multilingual, multi-industry AI business operating platform for Indian small businesses — CRM, appointments, orders, inventory, smart follow-ups, analytics, and Gemini-powered English, Hindi, and Telugu assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
